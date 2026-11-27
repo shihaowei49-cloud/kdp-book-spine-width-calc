@@ -1,0 +1,22 @@
+{
+  "name": "kdp-book-spine-width-calc",
+  "version": "1.0.0",
+  "description": "Exact spine, cover wrap, bleed and barcode geometry for KDP and IngramSpark.",
+  "type": "module",
+  "exports": "./src/index.js",
+  "files": [
+    "src"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/shihaowei49-cloud/kdp-book-spine-width-calc.git"
+  },
+  "homepage": "https://shihaowei49-cloud.github.io/kdp-book-spine-width-calc/"
+}

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Book spine and cover calculator</title>
+  <meta name="description" content="Compute full-wrap cover dimensions, spine, bleed, hinges and barcode clearance in your browser.">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./demo.js"></script>
+</head>
+<body>
+  <main>
+    <header class="mast">
+      <p class="kicker">Print production / Cover geometry</p>
+      <h1>Book spine &amp; cover calculator</h1>
+      <p>Calculate the full wrap for a KDP or IngramSpark book, then check where the spine, hinges and barcode land.</p>
+    </header>
+    <noscript>Enable JavaScript to calculate cover dimensions.</noscript>
+    <div class="workbench">
+      <form id="cover-form">
+        <h2>Book specs</h2>
+        <div class="fields">
+          <label>Publisher<select name="publisher"><option value="kdp">KDP</option><option value="ingramspark">IngramSpark</option></select></label>
+          <label>Binding<select name="binding"><option value="paperback">Paperback</option><option value="hardcover">Hardcover</option></select></label>
+          <label>Pages<input name="pages" type="number" min="2" step="2" max="9007199254740990" value="264" required></label>
+          <label>Paper stock<select name="stock" id="stock"><option value="cream">Cream (black ink)</option></select></label>
+          <label>Trim width (in)<input name="trimWidth" inputmode="decimal" value="6" required></label>
+          <label>Trim height (in)<input name="trimHeight" inputmode="decimal" value="9" required></label>
+        </div>
+        <label>Spine source
+          <select id="spine-mode">
+            <option value="stock">KDP paperback stock factor</option>
+            <option value="caliper">Caliper per page</option>
+            <option value="template">Final template spine width</option>
+          </select>
+        </label>
+        <fieldset id="caliper-fields" hidden disabled>
+          <label>Caliper per page (in)<input name="caliperPerPage" inputmode="decimal" placeholder="e.g. 0.0025" required></label>
+        </fieldset>
+        <fieldset id="template-fields" hidden disabled>
+          <label>Final spine width (in)<input name="templateSpineWidth" inputmode="decimal" placeholder="e.g. 0.660" required></label>
+        </fieldset>
+        <fieldset id="case-fields" hidden disabled>
+          <legend>Case dimensions (in)</legend>
+          <p>Replace these example values with measurements from your publisher template.</p>
+          <div class="fields">
+            <label>Turn-in per edge<input name="wrap" inputmode="decimal" value="0.5" required></label>
+            <label>Hinge per side<input name="hinge" inputmode="decimal" value="0.375" required></label>
+            <label>Added panel width<input name="panelExtraWidth" inputmode="decimal" value="0.125" required></label>
+            <label>Added panel height<input name="panelExtraHeight" inputmode="decimal" value="0.25" required></label>
+            <label id="case-spine-label">Added spine width<input name="spineAllowance" inputmode="decimal" value="0.0625" required></label>
+          </div>
+        </fieldset>
+        <details>
+          <summary>Bleed and barcode settings</summary>
+          <fieldset id="bleed-fields">
+            <label>Paperback bleed per edge (in)<input name="outerBleed" inputmode="decimal" value="0.125" required></label>
+          </fieldset>
+          <label>Barcode reserve
+            <select id="barcode-mode"><option value="default">Publisher default if available</option><option value="custom">Custom template dimensions</option><option value="off">Hide reserve</option></select>
+          </label>
+          <fieldset id="barcode-fields" hidden disabled>
+            <div class="fields">
+              <label>Width (in)<input name="barcodeWidth" inputmode="decimal" value="2" required></label>
+              <label>Height (in)<input name="barcodeHeight" inputmode="decimal" value="1.2" required></label>
+              <label>From back-panel right (in)<input name="insetRight" inputmode="decimal" value="0.25" required></label>
+              <label>From back-panel bottom (in)<input name="insetBottom" inputmode="decimal" value="0.25" required></label>
+            </div>
+          </fieldset>
+        </details>
+        <button type="submit">Calculate cover</button>
+      </form>
+
+      <section class="proof" aria-labelledby="proof-title">
+        <h2 id="proof-title">Cover proof</h2>
+        <p id="status" role="status"></p>
+        <div id="results" hidden>
+          <div class="stage">
+            <div class="blueprint" id="blueprint" aria-hidden="true">
+              <div class="guide panel" id="back-panel"><span>Back</span></div>
+              <div class="guide hinge" id="back-hinge"></div>
+              <div class="guide spine" id="spine-panel"></div>
+              <div class="guide hinge" id="front-hinge"></div>
+              <div class="guide panel" id="front-panel"><span>Front</span></div>
+              <div class="guide barcode" id="barcode-guide"></div>
+            </div>
+          </div>
+          <p class="caption"><span class="swatch spine-key"></span> Spine <span class="swatch hinge-key"></span> Hinge <span class="swatch barcode-key"></span> Barcode reserve</p>
+          <dl class="measurements">
+            <div><dt>Full wrap (width × height)</dt><dd id="full-size"></dd></div>
+            <div><dt>Spine width</dt><dd id="spine-width"></dd></div>
+            <div><dt id="outer-label">Bleed per edge</dt><dd id="outer-size"></dd></div>
+            <div><dt>Spine left and right edges</dt><dd id="spine-edges"></dd></div>
+            <div><dt>Barcode reserve</dt><dd id="barcode-size"></dd></div>
+          </dl>
+          <p class="fine-print">Coordinates start at the upper-left corner of the full cover. Before exporting, compare the case geometry and barcode reserve with the publisher template for your edition.</p>
+        </div>
+      </section>
+    </div>
+    <footer>
+      <a href="https://github.com/shihaowei49-cloud/kdp-book-spine-width-calc">Source on GitHub</a>
+      <a href="https://spineretrofit.shihaoeth.site/?utm_source=github_oss&amp;utm_medium=repo_pages&amp;utm_campaign=quality_wave_2">SpineRetrofit</a>
+      <a href="https://spinecalc.shihaoeth.site/?utm_source=github_oss&amp;utm_medium=repo_pages&amp;utm_campaign=quality_wave_2">SpineCalc</a>
+    </footer>
+  </main>
+</body>
+</html>
