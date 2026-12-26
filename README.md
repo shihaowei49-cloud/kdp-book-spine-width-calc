@@ -75,5 +75,6 @@ Each length contains exact integer `picometers`, nearest whole `micrometers`, ne
 
 Run `node --test` on Node.js 20+. Serve the `docs` directory over HTTP or point a GitHub Pages branch deployment at `/docs`. After editing the library, run `cp src/index.js docs/lib.js` to refresh the standalone browser copy.
 
-- [SpineRetrofit](https://spineretrofit.shihaoeth.site/?utm_source=github_oss&utm_medium=repo_pages&utm_campaign=quality_wave_2)
-- [SpineCalc](https://spinecalc.shihaoeth.site/?utm_source=github_oss&utm_medium=repo_pages&utm_campaign=quality_wave_2)
+- [SpineRetrofit](https://spineretrofit.rowanapps.com/?utm_source=github_oss&utm_medium=repo_pages&utm_campaign=quality_wave_2)
+- [KDP paperback cover spine calculator](https://spineretrofit.rowanapps.com/kdp-paperback-cover-spine-calculator?utm_source=github_oss&utm_medium=repo_pages&utm_campaign=quality_wave_2)
+- [LineSheetPack](https://linesheet.rowanapps.com/?utm_source=github_oss&utm_medium=repo_pages&utm_campaign=quality_wave_2)
